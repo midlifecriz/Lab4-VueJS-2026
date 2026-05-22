@@ -1,0 +1,97 @@
+$bg: #e9e9e9;
+$gray: #dddddd;
+$purple: #7a52b3;
+
+@mixin center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body {
+    margin: 0;
+    background: $bg;
+    font-family: Arial;
+}
+
+.numbers {
+    width: 600px;
+    margin: 30px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    div {
+        width: 50px;
+        text-align: center;
+        font-size: 20px;
+    }
+
+    @for $i from 1 through 100 {
+        .n#{$i} {
+            color: rgb($i, 256 - $i, 0);
+        }
+    }
+}
+
+.layout {
+    width: 1100px;
+    margin: 50px auto;
+
+    .logo {
+        text-align: center;
+        font-size: 50px;
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    .menu {
+        height: 80px;
+        background: $gray;
+        margin-bottom: 30px;
+
+        @include center;
+
+        gap: 30px;
+
+        a {
+            color: $purple;
+            font-size: 25px;
+        }
+    }
+
+    .info {
+        height: 250px;
+        background: $gray;
+        margin-bottom: 30px;
+
+        @include center;
+
+        font-size: 30px;
+    }
+
+    .columns {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+
+        .col {
+            width: 32%;
+            height: 200px;
+            background: $gray;
+
+            @include center;
+
+            font-size: 30px;
+        }
+    }
+
+    .footer {
+        height: 80px;
+        background: $gray;
+
+        @include center;
+
+        font-size: 30px;
+    }
+}
